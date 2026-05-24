@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: plantoes-db
+    environment:
+      POSTGRES_DB: plantoes
+      POSTGRES_USER: plantoes
+      POSTGRES_PASSWORD: plantoes123
+    ports:
+      - "5432:5432"
+    volumes:
+      - plantoes_data:/var/lib/postgresql/data
+
+volumes:
+  plantoes_data:
